@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4f7f6" />
+    <meta name="theme-color" content="#0b1311" />
     <meta
       name="description"
-      content="A browser-based surgical video editor for selecting clips and exporting an MP4 reel."
+      content="Review surgical video with instrument detections, red-area estimates, keyframe suggestions, and MP4 clip editing."
     />
     <title>Surgical Video Editor</title>
     <link rel="stylesheet" href="styles.css" />
@@ -30,7 +30,7 @@
         <p class="eyebrow">VIDEO WORKSPACE</p>
         <h1>Shape a clean surgical cut.</h1>
         <p class="intro-copy">
-          Choose moments from your footage, arrange them into a reel, and export one MP4.
+          Review footage with sampled instrument detections, red-area estimates, and keyframe suggestions. Arrange the moments you want and export one MP4 reel.
         </p>
       </section>
 
@@ -126,7 +126,7 @@
           <div>
             <div class="step-label"><span>04</span><span>Model-assisted review</span></div>
             <h2 id="analysis-heading">Analyze footage</h2>
-            <p class="panel-copy">Run frame sampling, instrument detection, and keyframe analysis on the processing server.</p>
+            <p class="panel-copy">The API samples frames, runs YOLO instrument detection, and groups pretrained ResNet-18 features into representative keyframes. Review its suggestions, add the cuts you want, and export your reel.</p>
           </div>
           <button class="button button-primary" id="analyze-video" type="button" disabled>Analyze video</button>
         </div>
@@ -134,15 +134,15 @@
         <div class="analysis-options">
           <label class="analysis-option">
             <input id="analysis-blood" type="checkbox" checked />
-            <span><strong>Red-area estimate</strong><small>HSV color analysis, not ML</small></span>
+            <span><strong>Red-area estimate</strong><small>Tracks red-colored pixels over time; a color heuristic, not blood classification.</small></span>
           </label>
           <label class="analysis-option">
             <input id="analysis-instruments" type="checkbox" checked />
-            <span><strong>Instrument detection</strong><small>YOLO using the project checkpoint</small></span>
+            <span><strong>Instrument detection</strong><small>Shows YOLO labels, confidence scores, and timestamps.</small></span>
           </label>
           <label class="analysis-option">
             <input id="analysis-summary" type="checkbox" checked />
-            <span><strong>Keyframe summary</strong><small>ImageNet pretrained ResNet-18 + clustering</small></span>
+            <span><strong>Keyframe summary</strong><small>Groups ImageNet-pretrained ResNet-18 frame features into suggested cuts.</small></span>
           </label>
         </div>
 

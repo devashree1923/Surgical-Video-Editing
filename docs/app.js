@@ -331,12 +331,12 @@
     context.textAlign = "right";
     [0, 50, 100].forEach((value) => {
       const y = bottom - (value / 100) * chartHeight;
-      context.strokeStyle = "#e6eeeb";
+      context.strokeStyle = "#2a3d38";
       context.beginPath();
       context.moveTo(left, y);
       context.lineTo(right, y);
       context.stroke();
-      context.fillStyle = "#879791";
+      context.fillStyle = "#9aaba6";
       context.fillText(`${value}%`, left - 5, y + 3);
     });
     const thresholdY = bottom - (blood.threshold_percent / 100) * chartHeight;
@@ -361,7 +361,7 @@
       context.lineWidth = 1;
     }
     context.textAlign = "left";
-    context.fillStyle = "#879791";
+    context.fillStyle = "#9aaba6";
     context.fillText("Start", left, height - 4);
     context.textAlign = "right";
     context.fillText(formatTime(blood.video_duration_sec), right, height - 4);
