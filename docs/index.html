@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f7f6" />
+    <meta
+      name="description"
+      content="A browser-based surgical video editor for selecting clips and exporting an MP4 reel."
+    />
+    <title>Surgical Video Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Surgical Video Editor home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Surgical Video Editor</span>
+      </a>
+      <div class="connection" id="connection" role="status" aria-live="polite">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connection-label">Checking processing server…</span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">VIDEO WORKSPACE</p>
+        <h1>Shape a clean surgical cut.</h1>
+        <p class="intro-copy">
+          Choose moments from your footage, arrange them into a reel, and export one MP4.
+        </p>
+      </section>
+
+      <section class="upload-panel panel" aria-labelledby="upload-title">
+        <div class="upload-copy">
+          <div class="step-label"><span>01</span><span>Choose source</span></div>
+          <h2 id="upload-title">Start with a video</h2>
+          <p>MP4, MOV, and other FFmpeg-readable video files.</p>
+        </div>
+        <label class="button button-secondary file-button" for="video-file">
+          <span aria-hidden="true">＋</span> Choose video
+        </label>
+        <input id="video-file" class="visually-hidden" type="file" accept="video/*" />
+        <p class="file-name" id="file-name">No video selected</p>
+      </section>
+
+      <section class="workspace" aria-label="Video editor">
+        <div class="panel preview-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="step-label"><span>02</span><span>Review footage</span></div>
+              <h2>Preview</h2>
+            </div>
+            <span class="duration-chip" id="video-duration">--:--</span>
+          </div>
+          <div class="video-stage" id="video-stage">
+            <div class="empty-state" id="empty-state">
+              <span class="empty-icon" aria-hidden="true">▶</span>
+              <strong>Your video preview will appear here</strong>
+              <span>Choose a source video to begin editing.</span>
+            </div>
+            <video id="video-preview" controls playsinline hidden></video>
+          </div>
+          <div class="video-tip" id="video-tip">Select a file to load its timeline.</div>
+        </div>
+
+        <aside class="panel selection-panel">
+          <div class="step-label"><span>03</span><span>Build your edit</span></div>
+          <h2>Clip selection</h2>
+          <p class="panel-copy">Set an in and out point, then add the selection to your edit.</p>
+
+          <div class="time-grid">
+            <label class="time-field" for="start-time">
+              <span>IN POINT</span>
+              <input id="start-time" type="number" min="0" step="0.1" value="0" disabled />
+            </label>
+            <label class="time-field" for="end-time">
+              <span>OUT POINT</span>
+              <input id="end-time" type="number" min="0" step="0.1" value="0" disabled />
+            </label>
+          </div>
+
+          <div class="range-control">
+            <label for="start-range">In point <output id="start-label">00:00.0</output></label>
+            <input id="start-range" type="range" min="0" max="0" step="0.1" value="0" disabled />
+            <label for="end-range">Out point <output id="end-label">00:00.0</output></label>
+            <input id="end-range" type="range" min="0" max="0" step="0.1" value="0" disabled />
+          </div>
+
+          <div class="selection-actions">
+            <button class="button button-secondary button-full" id="mark-in" type="button" disabled>
+              Set in at playhead
+            </button>
+            <button class="button button-secondary button-full" id="mark-out" type="button" disabled>
+              Set out at playhead
+            </button>
+          </div>
+          <button class="button button-primary button-full" id="add-clip" type="button" disabled>
+            Add clip to edit
+          </button>
+
+          <div class="edit-divider"></div>
+          <div class="clips-heading">
+            <h3>Your edit</h3>
+            <span class="count-chip" id="clip-count">0 clips</span>
+          </div>
+          <ol class="clip-list" id="clip-list">
+            <li class="clip-empty">Your selected clips will be listed here.</li>
+          </ol>
+          <div class="export-row">
+            <button class="button button-export button-full" id="export-edit" type="button" disabled>
+              Export edited MP4
+            </button>
+            <p class="export-note" id="export-status" role="status" aria-live="polite">
+              Add a clip to enable export.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="privacy-note" aria-label="Video handling">
+        <span class="privacy-icon" aria-hidden="true">◈</span>
+        <p>
+          Your source video stays in this browser until you export. Export uploads it to the
+          processing server, which removes its temporary files when the export finishes.
+        </p>
+      </section>
+      <footer class="footer">
+        <span>Surgical Video Editor</span>
+        <span>Browser interface · FFmpeg export</span>
+      </footer>
+    </main>
+  </body>
+</html>
