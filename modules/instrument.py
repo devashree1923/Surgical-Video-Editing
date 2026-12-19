@@ -4,11 +4,12 @@ from cv2 import Mat
 from modules.module import Parameter, StreamInfo
 from .module import Module
 from ultralytics import YOLO
+from pathlib import Path
 
 
 class Instrument(Module):
     def __init__(self) -> None:
-        self.path = './model/best.pt'
+        self.path = str(Path(__file__).resolve().parents[1] / 'backend' / 'model' / 'best.pt')
         self.model = YOLO(self.path)
         self.detections = []
     def register(self, info: StreamInfo) -> List[Parameter]:

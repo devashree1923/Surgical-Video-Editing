@@ -121,11 +121,73 @@
         </aside>
       </section>
 
+      <section class="panel analysis-panel" aria-labelledby="analysis-heading">
+        <div class="analysis-header">
+          <div>
+            <div class="step-label"><span>04</span><span>Model-assisted review</span></div>
+            <h2 id="analysis-heading">Analyze footage</h2>
+            <p class="panel-copy">Run frame sampling, instrument detection, and keyframe analysis on the processing server.</p>
+          </div>
+          <button class="button button-primary" id="analyze-video" type="button" disabled>Analyze video</button>
+        </div>
+
+        <div class="analysis-options">
+          <label class="analysis-option">
+            <input id="analysis-blood" type="checkbox" checked />
+            <span><strong>Red-area estimate</strong><small>HSV color analysis, not ML</small></span>
+          </label>
+          <label class="analysis-option">
+            <input id="analysis-instruments" type="checkbox" checked />
+            <span><strong>Instrument detection</strong><small>YOLO using the project checkpoint</small></span>
+          </label>
+          <label class="analysis-option">
+            <input id="analysis-summary" type="checkbox" checked />
+            <span><strong>Keyframe summary</strong><small>ImageNet pretrained ResNet-18 + clustering</small></span>
+          </label>
+        </div>
+
+        <div class="analysis-settings">
+          <label for="sample-interval">Sample every
+            <span class="inline-input"><input id="sample-interval" type="number" min="0.5" max="10" step="0.5" value="2" /> sec</span>
+          </label>
+          <label for="blood-threshold">Red-area flag threshold
+            <span class="inline-input"><input id="blood-threshold" type="number" min="0" max="100" step="1" value="15" /> %</span>
+          </label>
+          <label for="summary-percent">Suggested summary length
+            <span class="inline-input"><input id="summary-percent" type="number" min="5" max="80" step="5" value="20" /> %</span>
+          </label>
+        </div>
+
+        <div class="analysis-progress" id="analysis-progress" hidden>
+          <div class="progress-heading"><span id="analysis-stage">Preparing analysis…</span><span id="analysis-percent">0%</span></div>
+          <progress id="analysis-progress-bar" max="100" value="0"></progress>
+        </div>
+        <p class="analysis-status" id="analysis-status" role="status" aria-live="polite">Choose a video to enable analysis.</p>
+
+        <div class="analysis-results" id="analysis-results" hidden>
+          <section class="result-card" id="blood-results" hidden>
+            <div class="result-heading"><div><h3>Red-area timeline</h3><p id="blood-summary-text"></p></div>
+              <button class="button button-secondary" id="add-blood-clips" type="button">Add flagged intervals</button></div>
+            <canvas id="blood-chart" height="100" aria-label="Estimated red-colored pixel area over time"></canvas>
+          </section>
+          <section class="result-card" id="summary-results" hidden>
+            <div class="result-heading"><div><h3>Keyframes and suggested cuts</h3><p id="summary-description"></p></div>
+              <button class="button button-secondary" id="add-summary-clips" type="button">Add summary cuts</button></div>
+            <div class="result-chip-row" id="summary-keyframes"></div>
+          </section>
+          <section class="result-card" id="instrument-results" hidden>
+            <div class="result-heading"><div><h3>Instrument detections</h3><p id="instrument-description"></p></div></div>
+            <div class="detection-list" id="instrument-detections"></div>
+          </section>
+          <p class="analysis-disclaimer">Model results and red-color estimates are for video review. Check the footage before using suggested cuts.</p>
+        </div>
+      </section>
+
       <section class="privacy-note" aria-label="Video handling">
         <span class="privacy-icon" aria-hidden="true">◈</span>
         <p>
-          Your source video stays in this browser until you export. Export uploads it to the
-          processing server, which removes its temporary files when the export finishes.
+          Your source video stays in this browser until you analyze or export. Those actions upload it
+          to the processing server, which removes its temporary files when each job finishes.
         </p>
       </section>
       <footer class="footer">
